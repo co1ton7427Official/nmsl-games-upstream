@@ -1074,6 +1074,53 @@ function buildKzOdyssey() {
   };
 }
 
+function buildSurfXoPeach() {
+  // surf_xo_peach — Pink Neon Peach Corridor (Tier 2)
+  const blocks = [];
+  blocks.push(box(0, 760, 0, 420, 48, 320, 'start', { stage: 1 }));
+  blocks.push(pillar(-226, 712, 0, 32, 240, 320, 'neonWall'));
+  blocks.push(pillar(226, 712, 0, 32, 240, 320, 'neonWall'));
+  blocks.push(ramp(-220, 420, -780, 210, 250, 1140, 'z', 'right', 'neonRamp'));
+  blocks.push(ramp(220, 420, -780, 210, 250, 1140, 'z', 'left', 'neonRamp'));
+  for (let z = -500; z >= -1200; z -= 350) {
+    blocks.push(pillar(-340, 380, z, 28, 420, 28, 'neonWall'));
+    blocks.push(pillar(340, 380, z, 28, 420, 28, 'neonWall'));
+    blocks.push(pillar(0, 800, z, 708, 28, 28, 'neonWall'));
+  }
+  blocks.push(ramp(0, 220, -2080, 360, 240, 1140, 'z', 'both', 'neonRamp'));
+  blocks.push(box(0, 280, -3000, 460, 48, 360, 'stage', { stage: 2, spawnYaw: 0 }));
+  blocks.push(ramp(200, -60, -3820, 350, 240, 1100, 'z', 'both', 'neonRamp'));
+  blocks.push(ramp(-220, -240, -5080, 350, 240, 1100, 'z', 'both', 'neonRamp'));
+  blocks.push(ramp(160, -420, -6340, 350, 240, 1100, 'z', 'both', 'neonRamp'));
+  blocks.push(box(160, -360, -7260, 460, 48, 400, 'stage', { stage: 3, spawnYaw: Math.PI / 2 }));
+  blocks.push(ramp(-560, -700, -7260, 1180, 240, 360, 'x', 'both', 'neonRamp'));
+  blocks.push(ramp(-1960, -880, -7080, 1180, 240, 360, 'x', 'both', 'neonRamp'));
+  blocks.push(box(-2880, -820, -7140, 460, 48, 420, 'stage', { stage: 4, spawnYaw: 0 }));
+  blocks.push(ramp(-3060, -1180, -8040, 210, 250, 1340, 'z', 'right', 'neonRamp'));
+  blocks.push(ramp(-2700, -1180, -8040, 210, 250, 1340, 'z', 'left', 'neonRamp'));
+  blocks.push(box(-2880, -1160, -9180, 620, 48, 520, 'end'));
+  blocks.push(pillar(-3206, -1208, -9180, 32, 300, 520, 'neonWall'));
+  blocks.push(pillar(-2554, -1208, -9180, 32, 300, 520, 'neonWall'));
+  blocks.push(pillar(-2880, -908, -8940, 684, 32, 32, 'end'));
+  return {
+    id: 'surf_xo_peach',
+    name: 'surf_xo_peach',
+    mode: 'surf',
+    theme: 'cyber',
+    label: '粉桃光廊',
+    tier: 'SURF · Tier 2',
+    desc: '粉色霓虹光廊：V 型滑道开局，交错双脊切边，中段左转高速走廊，终段双轨冲刺进终点。',
+    killY: -1750,
+    stages: [
+      { stage: 1, x: 0, y: 762, z: 60, yaw: 0 },
+      { stage: 2, x: 0, y: 282, z: -2960, yaw: 0 },
+      { stage: 3, x: 160, y: -358, z: -7260, yaw: Math.PI / 2 },
+      { stage: 4, x: -2880, y: -818, z: -7100, yaw: 0 }
+    ],
+    blocks
+  };
+}
+
 export const MAPS = [
   buildMap1(),
   buildMap2(),
@@ -1082,6 +1129,7 @@ export const MAPS = [
   buildSurfKitsune(),
   buildSurfGlacial(),
   buildSurfSingularityRun(),
+  buildSurfXoPeach(),
   buildKzPineValley(),
   buildKzOdyssey()
 ];
